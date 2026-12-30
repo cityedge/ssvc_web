@@ -1,4 +1,4 @@
-# SSVC Web 1.1.2
+# SSVC Web 1.1.3
 
 バージョン付きZIPはロールバック用に保管してください。新しい公開版へ更新するときは別のバージョンとして保管し、以前のZIPを上書きしないでください。
 
@@ -32,7 +32,9 @@ GitHub公式: [ユーザーサイトの作成](https://docs.github.com/en/pages/
 
 背景画像と音源を選び、必要に応じてSRT字幕やスペアナ動画を開きます。見た目と出力設定を調整し、「MP4を書き出す」で保存します。スライドショーや最大2枚のアイコン画像にも対応します。日英表示を切り替えられます。
 
-通常の背景にはMP4動画も使えます。短い背景動画は繰り返し再生（初期値）、または最後のフレームで停止を選択できます。背景動画の音声は使わず、出力時間は音源に合わせます。スライドショーの各シーンは画像専用です。
+通常の背景にMP4動画を選ぶと、映像の長さに合わせて動画内の音声を使います。別の音源を選ぶと、その音声と長さを優先します。背景動画が短い場合は繰り返し再生（初期値）または最後のフレームで停止を選べます。スライドショーは静止画専用で、最大40シーンまで設定できます。
+
+「出力」で音声ゲイン（−12～＋12 dB）を調整できます。「音声を含まない」をオンにすると、プレビューは無音になり、音声トラックなしのMP4を書き出します。静止画・スライドショーの場合は、動画の長さを決める音源が必要です。
 
 プレビューは「高画質」で始まります。再生が重いときは、プレビュー右上の「再生画質」を「標準」「軽量」「最軽量」の順に下げてみてください。選択はブラウザに保存されます。一時停止中は自動で高画質に戻り、再生を再開すると選んだ画質に戻ります。MP4の書き出し画質には影響しません。
 
@@ -48,7 +50,8 @@ This is one prebuilt package for both GitHub Pages and Windows local use.
 - **GitHub Pages:** Upload all extracted contents to the root of a publishing branch (for example `gh-pages`) in `<username>.github.io`. Select that branch and `/ (root)` in Settings → Pages → Deploy from a branch. Open the resulting HTTPS URL. Visitors need no Node.js. For an existing site, preserve its homepage and place the package in a subfolder such as `ssvc/` on its current publishing branch.
 - Keep `index.html`, `assets/`, `favicon.svg`, `licenses/`, `.nojekyll`, `scripts/` and `start-web.bat` together. Local launcher files can stay in the published repository. They are not executed by GitHub Pages.
 - Media stays on your device. Google Fonts require internet access; browser standard fonts work offline. Project JSON stores settings and media references, not the media itself. Re-select the media when reopening a project.
-- Ordinary backgrounds accept MP4 as well as images. Short videos loop by default, or hold their last frame. Video audio is ignored; the separate audio file determines output length. Slideshow scenes still accept images only.
+- An MP4 background supplies its own audio and video duration. Choose a separate audio file to override both. Shorter videos loop by default or hold their last frame. Slideshows support up to 40 still images.
+- Use Audio gain (−12 to +12 dB) or Omit audio in Export. These also affect preview playback. A still image or slideshow needs an audio file to set the duration even for video-only output.
 - Preview playback starts at **High**. If playback stutters, try **Standard**, **Light**, or **Lowest** in the **Playback quality** menu above the preview. Your browser remembers your selection. Pausing switches to High until you resume playback. This setting does not affect MP4 exports.
 - `LICENSE` covers SSVC; `third-party-notices.txt` and `licenses/` contain dependency notices.
 - Open `MANUAL.html` for the detailed Japanese user guide, including step-by-step workflows, setting explanations and troubleshooting. It works offline and includes a print layout.
